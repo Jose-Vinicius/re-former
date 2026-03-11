@@ -1,0 +1,30 @@
+<%# <form action="/users/" method="post" accept-charset="UTF-8" data-turbo=false>
+    <div style="display: flex; flex-direction: column; width: 100px;">
+        <label for="user_username">username</label>
+        <input type="text" name="user[username]" id="user_username">
+        <label for="user_password">password</label>
+        <input type="password" name="user[password]" id="user_password">
+        <label for="user_email">email</label>
+        <input type="email" name="user[email]" id="user_email">
+    </div>
+    <div>
+        <button type="submit">Enviar</button>
+    </div>
+</form> %>
+
+
+<%= render "shared/form_errors", object: @user %>
+
+<%= form_with model: @user do |form|%>
+    <div style="display: flex; flex-direction: column; width: 100px;">
+        <%= form.label :username%>
+        <%= form.text_field :username , placeholder: "Digite seu nome"%>
+        <%= form.label :password%>
+        <%= form.password_field :password , placeholder: "Digite sua senha"%>
+        <%= form.label :email%>
+        <%= form.email_field :email , placeholder: "Digite seu email"%>
+    </div>
+    <div>
+        <%= form.submit %>
+    </div>
+<%end%>
